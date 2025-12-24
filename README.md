@@ -1,16 +1,79 @@
-# React + Vite
+# React Video Streaming Player (Video.js + HLS + ImageKit)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern **React video streaming player** built using **Video.js** with
+**HLS adaptive streaming**, **ImageKit.io CDN**, **quality selector**,
+and **multi-language subtitles**.
 
-Currently, two official plugins are available:
+------------------------------------------------------------------------
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Features
 
-## React Compiler
+-   🎥 HLS video playback (`.m3u8`)
+-   ⚡ ImageKit.io CDN for optimized video delivery
+-   📊 Adaptive Bitrate Streaming (240p--1080p)
+-   🎚️ Manual quality selector + Auto mode
+-   📝 Multi-language subtitles (English & Hindi)
+-   🖼️ Poster thumbnail via ImageKit
+-   📱 Fully responsive & fluid layout
+-   ♻️ Clean player lifecycle handling (no memory leaks)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+------------------------------------------------------------------------
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+-   **React (Vite)**
+-   **Video.js**
+-   **ImageKit.io** (Video CDN & transformations)
+-   `videojs-http-source-selector`
+-   `videojs-contrib-quality-levels`
+-   HLS Streaming
+
+------------------------------------------------------------------------
+
+## 🖼️ ImageKit.io Usage
+
+-   Video streaming via **ImageKit HLS (`.m3u8`)**
+-   On-the-fly resolution switching (240p, 360p, 480p, 720p, 1080p)
+-   Optimized **poster thumbnails**
+-   Reduced buffering & faster global delivery using CDN
+
+------------------------------------------------------------------------
+
+## 📂 Project Structure
+
+    src/
+     ├── components/
+     │    └── VideoJs.jsx
+     ├── App.jsx
+     ├── App.css
+     └── assets/
+
+------------------------------------------------------------------------
+
+## 📺 Player Configuration
+
+-   **Source**: ImageKit HLS (`.m3u8`)
+-   **Poster**: ImageKit thumbnail
+-   **Subtitles**: `.vtt` (English & Hindi)
+-   **Playback Rates**: 0.25x -- 2x
+
+------------------------------------------------------------------------
+
+## 🧠 Key Learnings
+
+-   Integrating **Video.js with React 18**
+-   Using **ImageKit.io for video streaming & CDN**
+-   Implementing **adaptive bitrate streaming**
+-   Managing Video.js lifecycle using React hooks
+
+------------------------------------------------------------------------
+
+## 📌 Future Enhancements
+
+-   Playback resume
+-   Custom UI controls
+-   Watch-time analytics
+-   DRM support
+
+------------------------------------------------------------------------
+
