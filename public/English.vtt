@@ -1,0 +1,562 @@
+WEBVTT
+
+00:00.880 --> 00:01.640
+All right.
+
+00:01.640 --> 00:04.320
+Let's go ahead and finally get started with express.
+
+00:04.760 --> 00:08.800
+So far the application that we have built is just the structure around.
+
+00:08.800 --> 00:11.520
+We haven't focused on how this application will work.
+
+00:11.840 --> 00:14.240
+There are two major components of any application.
+
+00:14.240 --> 00:17.960
+The first is how the routing structure will work, like the web server.
+
+00:17.960 --> 00:21.880
+And the second one is what database and how we are going to interact with the database.
+
+00:21.880 --> 00:24.240
+So let's go ahead and address all these issues.
+
+00:24.720 --> 00:28.080
+The first thing that is important for us is routing library.
+
+00:28.080 --> 00:30.120
+And for that we are using express.
+
+00:30.600 --> 00:35.280
+And apart from the express we are using a database Mongo, but it could be any other database as well.
+
+00:35.280 --> 00:41.080
+Once you understand the working and functionality and philosophy behind using the Mongo, you can actually
+
+00:41.080 --> 00:44.320
+build this exact same application in Postgres as well.
+
+00:44.360 --> 00:45.000
+No problem.
+
+00:45.000 --> 00:50.040
+There are of course some things will change, but the core foundation will remain exactly just like
+
+00:50.040 --> 00:50.480
+this.
+
+00:50.880 --> 00:55.000
+In order to interact with the Mongo, we don't usually prefer to interact Mongo directly.
+
+00:55.000 --> 00:57.400
+We use a library known as mongoose.
+
+00:57.440 --> 01:03.090
+We will talk about these mongoose later on, but they actually consist of one entity in itself.
+
+01:03.090 --> 01:09.170
+Whenever express wants to talk to MongoDB, they talk it to the MongoDB via the mongoose.
+
+01:09.450 --> 01:10.170
+Now express.
+
+01:10.170 --> 01:11.210
+What is express?
+
+01:12.090 --> 01:13.810
+That's actually a very good question.
+
+01:13.810 --> 01:16.650
+And let's go ahead and work on with Express.js.
+
+01:16.730 --> 01:19.610
+This is a NodeJS web application framework.
+
+01:19.850 --> 01:22.730
+Notice here it says fast and Unopinionated.
+
+01:22.770 --> 01:27.850
+This means they have don't have a hard rules to implement like the Nestjs.
+
+01:27.890 --> 01:32.930
+And by the way, just to remind you I was talking about the Nestjs somewhere here.
+
+01:33.130 --> 01:36.770
+Um, I don't know, somewhere I was talking about the Nestjs.
+
+01:37.290 --> 01:43.450
+Nestjs and Next.js are two different projects, so Nextjs and there is Nestjs.
+
+01:43.490 --> 01:45.170
+They are two totally different.
+
+01:45.330 --> 01:48.570
+Don't confuse Nestjs is purely, purely backend.
+
+01:48.610 --> 01:51.570
+Next.js is full stack framework so they have different roles.
+
+01:51.570 --> 01:52.930
+Don't get confused in them.
+
+01:53.610 --> 01:53.850
+Now.
+
+01:53.890 --> 02:01.150
+Express is one such similar unopinionated minimalist web framework for the NodeJS and we will use it
+
+02:01.150 --> 02:06.750
+something like this as they mention up here that you can require the express, create an express app,
+
+02:06.750 --> 02:08.950
+port it, get all of these things.
+
+02:08.950 --> 02:12.870
+We will work on this, uh, almost exactly like this in a minute.
+
+02:12.870 --> 02:14.950
+But first let's go ahead and copy this.
+
+02:14.990 --> 02:18.950
+We do have a documentation guide as well, which we are going to refer in a minute.
+
+02:19.190 --> 02:22.070
+But first let's go ahead and copy this and work there.
+
+02:22.990 --> 02:24.310
+I'll open up the terminal.
+
+02:24.310 --> 02:26.070
+Let's go ahead and install this.
+
+02:26.070 --> 02:29.550
+So it says install express dash dash save.
+
+02:29.790 --> 02:32.590
+Uh the documentation really goes very thorough.
+
+02:32.590 --> 02:34.030
+We don't need dash dash save.
+
+02:34.030 --> 02:38.830
+In fact you can also go ahead and say I just for install, but I'll keep it as it is.
+
+02:39.710 --> 02:46.750
+Once I have the express available, I will verify that in the package.json and looks like we do have
+
+02:46.750 --> 02:47.390
+express.
+
+02:47.710 --> 02:53.070
+We're using the latest version of 5.1.0, which is very, very recent.
+
+02:53.390 --> 02:57.480
+Uh, all the application that you're going to see mostly are using version four dot x.
+
+02:57.960 --> 03:02.920
+By the way, in case you want to use any specific version, things like express or anything, I will
+
+03:02.920 --> 03:04.120
+update this later on.
+
+03:04.440 --> 03:09.200
+You can go ahead and simply say I want the version four, whatever is the latest version.
+
+03:09.200 --> 03:11.680
+So you can just go ahead and say npm install express.
+
+03:11.720 --> 03:16.400
+At the rate for now, it will look for the version for whatever is the latest version of the four.
+
+03:16.400 --> 03:20.960
+It will go ahead and install that in case you want to work with the latest, you can just go ahead and
+
+03:20.960 --> 03:23.160
+say add the late latest as well.
+
+03:23.320 --> 03:25.600
+Or you can just say install express.
+
+03:25.600 --> 03:27.000
+That will also install the latest.
+
+03:27.000 --> 03:29.400
+Or you can say late at the rate five.
+
+03:29.680 --> 03:32.800
+This will also give us the latest and updated version of five.
+
+03:33.960 --> 03:36.560
+Now let's go ahead and see how it can work.
+
+03:37.720 --> 03:43.040
+We'll go into the index.js and we can write the entirety of the code here as well.
+
+03:43.080 --> 03:44.240
+No problem at all.
+
+03:44.560 --> 03:46.680
+Let's study the code how it looks like.
+
+03:46.720 --> 03:48.600
+The step one is to import the express.
+
+03:48.600 --> 03:50.040
+We will not import it like this.
+
+03:50.040 --> 03:54.170
+We will import our using our import statement like import express from express.
+
+03:54.770 --> 03:56.810
+Then we have to create an app from express.
+
+03:56.810 --> 03:59.690
+That means give me all the superpower of express.
+
+03:59.690 --> 04:02.850
+In this variable app we have to create a port.
+
+04:03.210 --> 04:05.290
+Then this is how it creates the routes.
+
+04:05.290 --> 04:08.010
+And we simply go ahead and listen on to a certain port.
+
+04:08.330 --> 04:13.970
+Let's go ahead and copy this since they are asking it us to do so, I will just go ahead and keep the
+
+04:13.970 --> 04:15.650
+dot env file at the very top.
+
+04:15.650 --> 04:20.930
+This is usually you keep it this environment variables and all these things doesn't make sense.
+
+04:20.930 --> 04:23.370
+Also this console log statement doesn't make sense.
+
+04:23.370 --> 04:25.450
+Now let's go ahead and remove this.
+
+04:25.450 --> 04:30.170
+And we'll place it just like this looks good and looks okay.
+
+04:31.530 --> 04:33.050
+And this looks good.
+
+04:33.570 --> 04:36.370
+And apart from this now let's go ahead and change this.
+
+04:36.410 --> 04:38.730
+We don't want express to be imported just like this.
+
+04:38.730 --> 04:40.970
+So let's go ahead and write our own statement.
+
+04:41.170 --> 04:44.770
+Import express from express.
+
+04:44.770 --> 04:45.290
+There we go.
+
+04:45.330 --> 04:46.130
+Now we don't need this.
+
+04:46.130 --> 04:47.770
+We can just go ahead and remove this.
+
+04:49.130 --> 04:51.500
+This line of express will remain as it is.
+
+04:51.540 --> 04:56.620
+The port is something which, if you are going to declare it just like this, it's not going to work
+
+04:56.620 --> 04:58.420
+well for you in the longer run.
+
+04:58.740 --> 05:00.860
+So you want to just select an environment variable.
+
+05:00.860 --> 05:02.500
+And these also doesn't make sense.
+
+05:02.500 --> 05:04.460
+So let's go ahead and change it to port.
+
+05:04.500 --> 05:08.900
+You're going to notice that most of the environment variables are written in all caps.
+
+05:08.900 --> 05:13.100
+That's again a convention doesn't needs to be a strong hold just like that.
+
+05:13.300 --> 05:17.660
+We'll go ahead and simply say that I want to run my application on port 8000.
+
+05:18.180 --> 05:19.780
+And that's great for us.
+
+05:20.540 --> 05:22.220
+It could be any other port as well.
+
+05:22.620 --> 05:24.740
+What we're going to go now in the index.
+
+05:24.740 --> 05:26.540
+We're going to create this port variable.
+
+05:26.540 --> 05:27.700
+Not like this.
+
+05:27.860 --> 05:31.460
+We will say first of all prefer the variable from the environment.
+
+05:31.460 --> 05:36.100
+So I'll just go ahead and say process dot env dot port.
+
+05:36.660 --> 05:38.220
+If you get this that's great.
+
+05:38.260 --> 05:41.340
+Otherwise run my application on port 3000.
+
+05:41.700 --> 05:46.420
+If this doesn't get resolved automatically, this will be assigned to the variable port and we'll get
+
+05:46.420 --> 05:47.100
+the value.
+
+05:47.580 --> 05:53.720
+Then we can see that we have this app Dot get, which has a slash root, uh, which has this callback.
+
+05:53.720 --> 05:57.480
+Let me go ahead and write this function again so that you can see what's happening behind this.
+
+05:57.520 --> 05:59.680
+It looks confusing at first, but it is not.
+
+05:59.920 --> 06:01.320
+It simply says use app.
+
+06:01.320 --> 06:04.680
+It has a lot of methods like get post all these routes.
+
+06:04.840 --> 06:06.560
+We will use the get method.
+
+06:06.560 --> 06:07.880
+And again these are verbs.
+
+06:08.200 --> 06:09.320
+There are not too many of them.
+
+06:09.320 --> 06:13.160
+Usually there's get post get is for sending the information.
+
+06:13.160 --> 06:15.560
+Post is something that you want to store in the database.
+
+06:15.560 --> 06:17.680
+Of course they do have a longer meaning as well.
+
+06:17.880 --> 06:19.240
+We have put and patch as well.
+
+06:19.240 --> 06:20.040
+Delete as well.
+
+06:21.080 --> 06:23.240
+The first parameter that comes up is the route.
+
+06:23.240 --> 06:24.400
+Where do you want to serve?
+
+06:24.400 --> 06:29.960
+In case you notice our PRD, we have these routes in case you have noticed there the one like slash
+
+06:29.960 --> 06:32.200
+register slash login logout.
+
+06:32.200 --> 06:34.320
+So similar to that we have slash.
+
+06:34.320 --> 06:39.480
+Let's just say I call this one as Instagram and then it simply asks for a callback.
+
+06:39.520 --> 06:42.680
+The callback takes two things request and a response.
+
+06:42.920 --> 06:46.720
+Request means whatever is the data that is coming up from the client.
+
+06:47.370 --> 06:48.090
+Notice.
+
+06:48.970 --> 06:51.170
+So this whole thing is actually a request.
+
+06:51.530 --> 06:52.610
+Let's go ahead and write this.
+
+06:52.610 --> 06:53.730
+This is a request.
+
+06:53.730 --> 06:58.490
+And whenever the server sends any data to us this is actually a response.
+
+06:59.970 --> 07:00.610
+So there we go.
+
+07:00.610 --> 07:02.250
+We can see this request and response.
+
+07:02.250 --> 07:03.290
+This is a callback.
+
+07:03.570 --> 07:04.130
+So there we go.
+
+07:04.170 --> 07:04.610
+That's it.
+
+07:04.610 --> 07:05.330
+The callback.
+
+07:05.770 --> 07:07.890
+In the callback we are saying rest dot send.
+
+07:07.890 --> 07:10.450
+So response wants to send some information.
+
+07:10.690 --> 07:13.650
+This is an Instagram page.
+
+07:13.650 --> 07:17.010
+So whatever you want to send the information back you can go ahead and send this.
+
+07:17.650 --> 07:22.370
+And at the very end we have app Dot listen which listens onto a port variable that we have.
+
+07:23.010 --> 07:25.610
+This is again a callback on the successful listening.
+
+07:25.610 --> 07:29.970
+It simply says example app listening on port whatever the port name is.
+
+07:30.370 --> 07:33.490
+Let's go ahead and open this up and see what's happening in the node.
+
+07:33.890 --> 07:37.370
+We can see the example app is listening on port 8000.
+
+07:37.410 --> 07:40.210
+Looks great, but we can actually go ahead and modify this more.
+
+07:40.450 --> 07:44.730
+We can just go ahead and add HTTP colon slash slash.
+
+07:45.340 --> 07:52.140
+And we know that our port is localhost colon, whatever is the port number.
+
+07:52.500 --> 07:53.820
+This now looks better.
+
+07:53.820 --> 07:56.100
+So we have http localhost 8000.
+
+07:56.140 --> 07:57.700
+This is our application is running.
+
+07:58.060 --> 08:01.060
+Notice here the URL that we have to hit is slash Instagram.
+
+08:01.060 --> 08:02.620
+So let's go ahead and copy this.
+
+08:04.700 --> 08:06.140
+We will open this up.
+
+08:06.260 --> 08:12.180
+And the first is hello world because this is where it says hello world.
+
+08:12.700 --> 08:20.540
+If I go ahead and change this to slash Instagram now it says did I wrote it correct?
+
+08:21.020 --> 08:27.900
+I hope not, I'll copy this and I will go ahead and add this.
+
+08:29.100 --> 08:29.740
+And there we go.
+
+08:29.740 --> 08:31.620
+So now it says this is an Instagram page.
+
+08:31.620 --> 08:34.700
+So whatever the route you have written you have to write it exactly same.
+
+08:34.740 --> 08:35.980
+Don't do typos like me.
+
+08:36.380 --> 08:38.020
+So as you can see this looks good.
+
+08:38.020 --> 08:40.580
+This is what the job of a routing library is.
+
+08:41.500 --> 08:45.200
+If I go on to the express back, This is what the express setup looks like.
+
+08:45.200 --> 08:46.960
+We have the Getting Started guide as well.
+
+08:46.960 --> 08:47.840
+We have the guide.
+
+08:47.840 --> 08:49.400
+We have API references as well.
+
+08:49.400 --> 08:51.000
+We'll use the five references.
+
+08:51.200 --> 08:56.640
+And you can see we have four major five major things express application request response and the router.
+
+08:56.640 --> 08:58.720
+We will use all of them in this application.
+
+08:59.120 --> 09:02.240
+The major one that we are seeing right now is just the response.
+
+09:02.240 --> 09:06.760
+If I click on the response notice here, we have so many ways of sending the response.
+
+09:06.760 --> 09:10.000
+The one that we are using as of now is rez dot send.
+
+09:10.360 --> 09:15.960
+But we have so many other options rez, dot end, rez or download cookies location render.
+
+09:15.960 --> 09:23.040
+The one that we are using is just this Res.send which looks like this Res.send.
+
+09:23.040 --> 09:26.600
+And we can send any body, we can send the buffer JSON.
+
+09:27.040 --> 09:29.000
+We are just sending a simple string.
+
+09:29.480 --> 09:34.040
+That's the basics of how you set up a express application.
+
+09:34.400 --> 09:35.760
+But we need to work more onto this.
+
+09:35.760 --> 09:38.840
+There are some more tools that you need to get familiarized with that.
+
+09:38.840 --> 09:39.800
+Is it for this video?
+
+09:39.800 --> 09:41.320
+Let's catch up in the next one.
